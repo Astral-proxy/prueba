@@ -1,9 +1,9 @@
-package com.prueba.demo.repository;
+package com.steampunk.wiki.repository;
 
-import com.prueba.demo.model.Documento;
+import com.steampunk.wiki.model.Documento;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface DocumentoRepository extends JpaRepository<Documento, Integer> {
+public interface DocumentoRepository extends JpaRepository<Documento, Long> {
 }
