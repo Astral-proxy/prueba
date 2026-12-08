@@ -1,7 +1,15 @@
-package com.steampunk.wiki.model;
+package com.prueba.demo.model;
 
-import jakarta.persistence.*;
-import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "documentos")
@@ -20,13 +28,13 @@ public class Documento {
     @Column(columnDefinition = "TEXT", nullable = false)
     private String contenido;
 
-    @ManyToMany(mappedBy = "documentos")
-    private List<Personaje> personajes;
+    @ManyToOne
+    @JoinColumn(name = "id_autor")
+    @JsonIgnoreProperties("documentosEscritos")
+    private Personaje autor;
 
-    // Constructores
     public Documento() {}
 
-    // Getters y Setters
     public Long getIdDocumento() { return idDocumento; }
     public void setIdDocumento(Long idDocumento) { this.idDocumento = idDocumento; }
 
@@ -39,6 +47,6 @@ public class Documento {
     public String getContenido() { return contenido; }
     public void setContenido(String contenido) { this.contenido = contenido; }
 
-    public List<Personaje> getPersonajes() { return personajes; }
-    public void setPersonajes(List<Personaje> personajes) { this.personajes = personajes; }
+    public Personaje getAutor() { return autor; }
+    public void setAutor(Personaje autor) { this.autor = autor; }
 }

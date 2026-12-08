@@ -1,25 +1,23 @@
-<<<<<<< HEAD
 package com.prueba.demo.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.prueba.demo.model.Documento;
 import com.prueba.demo.service.DocumentoService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-=======
-package com.steampunk.wiki.controller;
-
-import com.steampunk.wiki.model.Documento;
-import com.steampunk.wiki.service.DocumentoService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.Optional;
->>>>>>> origin/rama-documento
-
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api/documentos")
 public class DocumentoController {
@@ -33,8 +31,7 @@ public class DocumentoController {
     }
 
     @GetMapping("/{id}")
-<<<<<<< HEAD
-    public ResponseEntity<Documento> obtenerPorId(@PathVariable Integer id) {
+    public ResponseEntity<Documento> obtenerPorId(@PathVariable Long id) {
         return documentoService.obtenerPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -46,7 +43,7 @@ public class DocumentoController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Documento> actualizar(@PathVariable Integer id, @RequestBody Documento documento) {
+    public ResponseEntity<Documento> actualizar(@PathVariable Long id, @RequestBody Documento documento) {
         try {
             return ResponseEntity.ok(documentoService.actualizar(id, documento));
         } catch (RuntimeException e) {
@@ -55,22 +52,8 @@ public class DocumentoController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         documentoService.eliminar(id);
         return ResponseEntity.noContent().build();
-=======
-    public Optional<Documento> obtenerPorId(@PathVariable Long id) {
-        return documentoService.obtenerPorId(id);
-    }
-
-    @PostMapping
-    public Documento crearDocumento(@RequestBody Documento documento) {
-        return documentoService.guardarDocumento(documento);
-    }
-
-    @DeleteMapping("/{id}")
-    public void eliminarDocumento(@PathVariable Long id) {
-        documentoService.eliminarDocumento(id);
->>>>>>> origin/rama-documento
     }
 }

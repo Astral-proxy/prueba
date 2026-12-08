@@ -29,9 +29,9 @@ public class ArtefactoService {
     public Artefacto actualizar(Integer id, Artefacto detalles) {
         return artefactoRepository.findById(id).map(art -> {
             art.setNombre(detalles.getNombre());
-            art.setRareza(detalles.getRareza());
+        
             art.setDescripcion(detalles.getDescripcion());
-            art.setPortador(detalles.getPortador());
+            
             return artefactoRepository.save(art);
         }).orElseThrow(() -> new RuntimeException("Artefacto no encontrado con ID: " + id));
     }
